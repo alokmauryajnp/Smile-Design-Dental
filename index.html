@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile Design Dental Clinic – Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFCF8;
+    --navy: #0D2340;
+    --navy-mid: #1A3A5C;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --teal: #2A7C7C;
+    --teal-light: #3D9999;
+    --rose: #D4847A;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-light: #888;
+    --border: rgba(201,169,110,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--navy); color: #fff;
+    border: none; padding: 10px 24px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-light); color: var(--navy);
+    padding: 6px 16px; border-radius: 2px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 28px;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: '★'; color: var(--gold); font-size: 0.7rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--navy); margin-bottom: 16px;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.7;
+    margin-bottom: 40px; max-width: 420px;
+    font-weight: 400;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: #fff;
+    padding: 15px 36px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    padding: 15px 36px; border: 2px solid var(--navy); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 52px;
+    padding-top: 36px; border-top: 1px solid var(--border);
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--navy);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--navy);
+  }
+  .hero-right-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-graphic {
+    position: relative; width: 100%; height: 100%;
+  }
+  /* Decorative dental illustration background */
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+  .hero-card {
+    position: absolute; background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px); border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px; padding: 20px 24px;
+  }
+  .hero-card-rating {
+    bottom: 60px; left: 40px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .rating-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-info { display: flex; flex-direction: column; }
+  .rating-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #fff; }
+  .rating-txt { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .hero-card-loc {
+    top: 60px; right: 40px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .loc-label { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+  .loc-value { font-size: 0.9rem; color: #fff; font-weight: 500; }
+  .hero-center-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 220px; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tooth-svg { opacity: 0.12; }
+  .hero-right .big-text {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1; text-align: center;
+    user-select: none;
+  }
+  .gold-bar {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 4px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 700;
+    color: var(--navy); line-height: 1.2; margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--teal); }
+  .section-desc {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.8;
+    max-width: 580px;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-box {
+    background: var(--navy);
+    border-radius: 4px; padding: 56px 48px;
+    position: relative; overflow: hidden;
+  }
+  .about-main-box::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .about-main-box::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .about-box-label {
+    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .about-box-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-style: italic; color: #fff;
+    line-height: 1.4; margin-bottom: 28px;
+  }
+  .about-box-author {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em;
+  }
+  .about-floating-card {
+    position: absolute; bottom: -24px; right: -24px;
+    background: var(--gold); color: var(--navy);
+    padding: 24px 28px; border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  .afc-num { font-size: 2.5rem; line-height: 1; }
+  .afc-txt { font-size: 0.75rem; font-family: 'DM Sans', sans-serif; font-weight: 600; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .about-content { padding-right: 20px; }
+  .about-features { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--border); border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .about-feat:hover { border-color: var(--gold); }
+  .feat-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--gold-light); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .feat-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.5; }
+  .feat-text strong { color: var(--navy); display: block; margin-bottom: 2px; font-size: 0.95rem; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-header { margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--warm-white); padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .sc-name { color: #fff; }
+  .service-card:hover .sc-icon { background: rgba(201,169,110,0.2); }
+  .sc-icon {
+    width: 40px; height: 40px; border-radius: 2px;
+    background: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background 0.2s;
+  }
+  .sc-name {
+    font-size: 0.9rem; font-weight: 600; color: var(--navy);
+    line-height: 1.3; transition: color 0.2s;
+  }
+  .services-specializations {
+    margin-top: 60px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .spec-card {
+    background: var(--navy); color: #fff;
+    padding: 36px 32px; border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .spec-card::before {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .spec-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: rgba(201,169,110,0.2);
+    line-height: 1; margin-bottom: 16px;
+  }
+  .spec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 8px;
+  }
+  .spec-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* WHY CHOOSE US */
+  .why { background: var(--navy); }
+  .why .section-title { color: #fff; }
+  .why .section-label { color: var(--gold); }
+  .why .divider { background: linear-gradient(90deg, var(--gold), transparent); }
+  .why .section-desc { color: rgba(255,255,255,0.65); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px; margin-top: 60px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .why-card {
+    background: rgba(13,35,64,0.6); padding: 36px 32px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.25s;
+  }
+  .why-card:hover { background: rgba(42,124,124,0.2); }
+  .why-icon {
+    width: 48px; height: 48px; border-radius: 2px;
+    background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 20px;
+  }
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 10px;
+  }
+  .why-text { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* REVIEWS */
+  .reviews { background: var(--cream); }
+  .reviews-top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 24px;
+  }
+  .rating-display {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--navy); color: #fff;
+    padding: 24px 36px; border-radius: 2px;
+  }
+  .rd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .rd-info { display: flex; flex-direction: column; gap: 4px; }
+  .rd-stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 3px; }
+  .rd-count { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+  .review-card {
+    background: var(--warm-white); padding: 36px 32px;
+    border: 1px solid var(--border); border-radius: 2px;
+    position: relative; transition: box-shadow 0.2s;
+  }
+  .review-card:hover { box-shadow: 0 8px 40px rgba(13,35,64,0.08); }
+  .review-quote {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--gold-light); line-height: 1;
+    font-weight: 900;
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text {
+    font-size: 0.95rem; color: var(--text-mid); line-height: 1.7;
+    font-style: italic; margin-bottom: 24px;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 20px; border-top: 1px solid var(--border);
+  }
+  .author-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: var(--gold);
+  }
+  .author-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+  .author-label { font-size: 0.75rem; color: var(--text-light); }
+
+  /* TIMINGS */
+  .timings { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+  .timings-table { margin-top: 40px; }
+  .timing-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .timing-row:last-child { border-bottom: none; }
+  .timing-day { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .timing-hours { font-size: 0.85rem; color: var(--text-mid); text-align: right; line-height: 1.6; }
+  .timing-closed { color: var(--rose); font-weight: 600; font-size: 0.85rem; }
+  .timing-today {
+    background: var(--navy); margin: 0 -20px; padding: 16px 20px;
+    border-bottom: none !important; border-radius: 2px;
+  }
+  .timing-today .timing-day { color: var(--gold); }
+  .timing-today .timing-hours { color: rgba(255,255,255,0.8); }
+  .timings-visual {
+    background: var(--navy); border-radius: 4px; padding: 48px;
+    color: #fff; position: relative; overflow: hidden;
+  }
+  .timings-visual::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 280px; height: 280px; border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+  .tv-head { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .tv-sub { font-size: 0.9rem; color: rgba(255,255,255,0.55); margin-bottom: 36px; line-height: 1.6; }
+  .tv-contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tv-contact-item:last-child { border-bottom: none; }
+  .tv-icon {
+    width: 40px; height: 40px; border-radius: 2px;
+    background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .tv-info { display: flex; flex-direction: column; gap: 2px; }
+  .tv-label { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+  .tv-value { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* LOCATION */
+  .location { background: var(--cream); }
+  .location-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px;
+  }
+  .map-placeholder {
+    background: var(--navy); border-radius: 4px;
+    height: 380px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(13,35,64,0.7), rgba(13,35,64,0.7)),
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
+  }
+  .map-pin { position: relative; z-index: 1; text-align: center; }
+  .map-pin-icon {
+    font-size: 3rem; display: block; margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .map-pin-text { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .location-info { display: flex; flex-direction: column; gap: 28px; }
+  .loc-info-card {
+    padding: 28px; border: 1px solid var(--border); border-radius: 2px;
+    background: var(--warm-white);
+  }
+  .lic-label { font-size: 0.72rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; font-weight: 600; }
+  .lic-value { font-size: 0.95rem; color: var(--navy); font-weight: 500; line-height: 1.6; }
+  .loc-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: var(--teal);
+    text-align: center; padding: 120px 80px;
+    position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cta-final::after {
+    content: '';
+    position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .cta-final .section-label { color: rgba(255,255,255,0.6); }
+  .cta-final .section-title { color: #fff; margin: 0 auto 16px; max-width: 600px; }
+  .cta-final .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 48px; max-width: 500px; text-align: center; }
+  .cta-final .divider { margin: 16px auto; }
+  .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-white {
+    background: #fff; color: var(--teal);
+    padding: 16px 40px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-white:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: #fff;
+    padding: 16px 40px; border: 2px solid rgba(255,255,255,0.5); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 32px;
+    font-size: 0.82rem;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { height: 320px; }
+    .about { grid-template-columns: 1fr; }
+    .timings { grid-template-columns: 1fr; }
+    .location-inner { grid-template-columns: 1fr; }
+    .services-specializations { grid-template-columns: 1fr; }
+    .reviews-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Smile <span>Design</span> Dental</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#timings">Timings</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">Trusted Dental Care · Dahisar West, Mumbai</div>
+    <h1>Advanced Care for <em>Every</em> Smile</h1>
+    <p class="hero-sub">Specialists in Dental Implants, Dentures & Orthodontic Treatments — delivering precision, comfort, and trust at every visit.</p>
+    <div class="hero-buttons">
+      <a href="#cta" class="btn-primary">Book Appointment</a>
+      <a href="tel:+91" class="btn-outline">
+        <span>📞</span> Call Now
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Patient Rating</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">55+</span>
+        <span class="stat-label">Google Reviews</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">19+</span>
+        <span class="stat-label">Services</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="gold-bar"></div>
+    <div class="hero-right-inner">
+      <div class="hero-graphic">
+        <!-- Background circles -->
+        <div class="hero-bg-circle" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+        <div class="hero-bg-circle" style="width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+        <div class="hero-bg-circle" style="width:220px;height:220px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+        <!-- Tooth icon -->
+        <div class="hero-center-icon">
+          <svg class="tooth-svg" viewBox="0 0 200 220" width="200" height="220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 10 C60 10 20 40 20 80 C20 110 30 130 40 150 C50 170 55 200 70 200 C80 200 85 185 90 170 C95 155 100 145 100 145 C100 145 105 155 110 170 C115 185 120 200 130 200 C145 200 150 170 160 150 C170 130 180 110 180 80 C180 40 140 10 100 10Z" fill="white"/>
+          </svg>
+        </div>
+        <!-- Rating card -->
+        <div class="hero-card hero-card-rating">
+          <div>
+            <div class="rating-stars">★★★★★</div>
+          </div>
+          <div class="rating-info">
+            <span class="rating-num">4.9</span>
+            <span class="rating-txt">55 Verified Reviews</span>
+          </div>
+        </div>
+        <!-- Location card -->
+        <div class="hero-card hero-card-loc">
+          <span class="loc-label">📍 Location</span>
+          <span class="loc-value">Dahisar West, Mumbai</span>
+        </div>
+        <!-- Big text -->
+        <div class="big-text">SMILE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-main-box">
+      <div class="about-box-label">Our Philosophy</div>
+      <div class="about-box-quote">"A healthier smile begins with trust, transparency, and personalized care."</div>
+      <div class="about-box-author">— Smile Design Dental Clinic</div>
+    </div>
+    <div class="about-floating-card">
+      <div class="afc-num">100%</div>
+      <div class="afc-txt">Ethical Treatment</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">About Our Clinic</div>
+    <h2 class="section-title">Where <em>Precision</em> Meets Patient Care</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Smile Design Dental Clinic is a trusted dental care center located in Dahisar West, Mumbai. Known for its patient-first approach, the clinic provides high-quality, ethical, and personalized dental treatments.</p>
+    <p class="section-desc" style="margin-top:16px;">Led by experienced professionals, the clinic specializes in dental implants, dentures, and orthodontic treatments. Patients appreciate the clinic's transparency, gentle care, and clear communication throughout their treatment journey.</p>
+    <div class="about-features">
+      <div class="about-feat">
+        <div class="feat-icon">🏥</div>
+        <div class="feat-text"><strong>Patient-First Approach</strong>Personalized care tailored to your unique dental needs.</div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">✅</div>
+        <div class="feat-text"><strong>Ethical & Transparent</strong>Clear communication and honest treatment plans, always.</div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">🦷</div>
+        <div class="feat-text"><strong>Expert Specialists</strong>Experienced dentists with specialized expertise in implants & orthodontics.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Dental <em>Services</em></h2>
+    <div class="divider"></div>
+    <p class="section-desc">Comprehensive dental care under one roof — from routine check-ups to advanced surgical procedures.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card"><div class="sc-icon">✨</div><div class="sc-name">Teeth Whitening</div></div>
+    <div class="service-card"><div class="sc-icon">🔗</div><div class="sc-name">Dental Bonding</div></div>
+    <div class="service-card"><div class="sc-icon">🔍</div><div class="sc-name">Routine Check-ups</div></div>
+    <div class="service-card"><div class="sc-icon">💎</div><div class="sc-name">Cosmetic Dentistry</div></div>
+    <div class="service-card"><div class="sc-icon">🦷</div><div class="sc-name">Dental Implants</div></div>
+    <div class="service-card"><div class="sc-icon">🦴</div><div class="sc-name">Dentures & Bridges</div></div>
+    <div class="service-card"><div class="sc-icon">🚨</div><div class="sc-name">Emergency Dental Care</div></div>
+    <div class="service-card"><div class="sc-icon">🔧</div><div class="sc-name">Tooth Extractions</div></div>
+    <div class="service-card"><div class="sc-icon">🛡️</div><div class="sc-name">Fillings & Sealants</div></div>
+    <div class="service-card"><div class="sc-icon">🔬</div><div class="sc-name">Laser Dentistry</div></div>
+    <div class="service-card"><div class="sc-icon">🥊</div><div class="sc-name">Mouth Guards</div></div>
+    <div class="service-card"><div class="sc-icon">📅</div><div class="sc-name">Online Booking</div></div>
+    <div class="service-card"><div class="sc-icon">⚕️</div><div class="sc-name">Oral Surgery</div></div>
+    <div class="service-card"><div class="sc-icon">👶</div><div class="sc-name">Pediatric Dentistry</div></div>
+    <div class="service-card"><div class="sc-icon">🌀</div><div class="sc-name">Root Canal Treatment</div></div>
+    <div class="service-card"><div class="sc-icon">🧼</div><div class="sc-name">Teeth Cleaning</div></div>
+    <div class="service-card"><div class="sc-icon">📐</div><div class="sc-name">Teeth Reshaping</div></div>
+    <div class="service-card"><div class="sc-icon">👑</div><div class="sc-name">Veneers & Crowns</div></div>
+    <div class="service-card"><div class="sc-icon">🩻</div><div class="sc-name">Dental X-rays</div></div>
+  </div>
+
+  <div class="services-specializations">
+    <div class="spec-card">
+      <div class="spec-num">01</div>
+      <div class="spec-title">Specialists in Implants</div>
+      <div class="spec-desc">Long-lasting, natural-looking dental implants using the latest techniques for permanent tooth replacement.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">02</div>
+      <div class="spec-title">Fixed & Removable Dentures</div>
+      <div class="spec-desc">Custom-fitted dentures and bridges crafted for optimal comfort, function, and aesthetic appeal.</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-num">03</div>
+      <div class="spec-title">Orthodontic Treatment</div>
+      <div class="spec-desc">Braces and orthodontic solutions to correct misalignment and give you a beautifully straight smile.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">Why Patients <em>Trust</em> Us</h2>
+  <div class="divider"></div>
+  <p class="section-desc">Our commitment to excellence, ethics, and empathy sets us apart from the rest.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎓</div>
+      <div class="why-title">Highly Skilled Dentists</div>
+      <div class="why-text">Experienced professionals with deep expertise across all dental specializations.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <div class="why-title">Transparent Treatment Plans</div>
+      <div class="why-text">No surprises — we explain every step and cost before beginning any procedure.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">😌</div>
+      <div class="why-title">Pain-Minimized Procedures</div>
+      <div class="why-text">Gentle techniques and modern tools ensure your comfort throughout treatment.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <div class="why-title">Friendly & Supportive Staff</div>
+      <div class="why-text">A warm, welcoming team that puts you at ease from the moment you walk in.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏥</div>
+      <div class="why-title">Clean & Well-Maintained</div>
+      <div class="why-text">Strict hygiene protocols and a spotless clinic environment you can trust.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Strong Patient Communication</div>
+      <div class="why-text">We listen, explain, and guide you through your entire dental journey.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌟</div>
+      <div class="why-title">Personalized Care</div>
+      <div class="why-text">Every treatment plan is individually tailored to your unique needs and goals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-top">
+    <div>
+      <div class="section-label">Patient Testimonials</div>
+      <h2 class="section-title">What Our Patients <em>Say</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="rating-display">
+      <div class="rd-num">4.9</div>
+      <div class="rd-info">
+        <div class="rd-stars">★★★★★</div>
+        <div class="rd-count">Based on 55 Google Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Very professional and honest dentists. Always accommodating with reasonable pricing — I've never felt misled or rushed through any procedure.</p>
+      <div class="review-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rahul M.</div>
+          <div class="author-label">Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Great patience and understanding, especially for elderly patients. My mother felt completely comfortable throughout her treatment journey.</p>
+      <div class="review-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">Priya S.</div>
+          <div class="author-label">Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Highly skilled and thorough treatment for complex dental issues. My implant procedure was handled with exceptional care and professionalism.</p>
+      <div class="review-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Amit K.</div>
+          <div class="author-label">Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Excellent implant treatment with a smooth post-care experience. Follow-up was thorough and the results speak for themselves — absolutely delighted!</p>
+      <div class="review-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sneha T.</div>
+          <div class="author-label">Verified Patient</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Clear explanation of procedures and a very comforting approach. The team made me feel at ease instantly — first time I haven't been anxious at the dentist!</p>
+      <div class="review-author">
+        <div class="author-avatar">N</div>
+        <div>
+          <div class="author-name">Neha D.</div>
+          <div class="author-label">Verified Patient</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section class="timings" id="timings">
+  <div>
+    <div class="section-label">Clinic Hours</div>
+    <h2 class="section-title">Working <em>Hours</em></h2>
+    <div class="divider"></div>
+    <p class="section-desc">Plan your visit with our current schedule. We recommend calling ahead to confirm availability.</p>
+    <div class="timings-table">
+      <div class="timing-row" style="background:rgba(13,35,64,0.05);margin:0 -12px;padding:16px 12px;border-radius:2px;">
+        <span class="timing-day" style="color:var(--teal);">Sunday</span>
+        <span class="timing-closed">Closed</span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Monday</span>
+        <span class="timing-hours">11:30 AM – 1 PM &nbsp;|&nbsp; 6 PM – 9 PM</span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Tuesday</span>
+        <span class="timing-hours">12 PM – 1 PM &nbsp;|&nbsp; 6 PM – 9 PM</span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Wednesday</span>
+        <span class="timing-hours">11:30 AM – 1 PM &nbsp;|&nbsp; 6 PM – 9 PM</span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Thursday</span>
+        <span class="timing-hours">11:30 AM – 1 PM &nbsp;|&nbsp; 6 PM – 9 PM</span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Friday</span>
+        <span class="timing-hours">10 AM – 1 PM &nbsp;|&nbsp; 5 PM – 9 PM<br><small style="color:var(--text-light);">Holiday hours may vary</small></span>
+      </div>
+      <div class="timing-row">
+        <span class="timing-day">Saturday</span>
+        <span class="timing-hours">10 AM – 1 PM &nbsp;|&nbsp; 5 PM – 9 PM</span>
+      </div>
+    </div>
+  </div>
+  <div class="timings-visual">
+    <div class="tv-head">Get in Touch</div>
+    <div class="tv-sub">We're happy to assist you with appointments, inquiries, and any dental concerns you may have.</div>
+    <div class="tv-contact-item">
+      <div class="tv-icon">📞</div>
+      <div class="tv-info">
+        <span class="tv-label">Phone</span>
+        <span class="tv-value">Call to Book Appointment</span>
+      </div>
+    </div>
+    <div class="tv-contact-item">
+      <div class="tv-icon">📍</div>
+      <div class="tv-info">
+        <span class="tv-label">Address</span>
+        <span class="tv-value">Shop No. 5, Pokar Kunj, LT Rd, Dahisar West, Mumbai – 400068</span>
+      </div>
+    </div>
+    <div class="tv-contact-item">
+      <div class="tv-icon">🕐</div>
+      <div class="tv-info">
+        <span class="tv-label">Availability</span>
+        <span class="tv-value">Mon–Sat (Closed Sundays)</span>
+      </div>
+    </div>
+    <div class="tv-contact-item">
+      <div class="tv-icon">🚉</div>
+      <div class="tv-info">
+        <span class="tv-label">Landmark</span>
+        <span class="tv-value">Opposite Dahisar Station, Mhatre Wadi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="section-label">Find Us</div>
+  <h2 class="section-title">Visit Our <em>Clinic</em></h2>
+  <div class="divider"></div>
+  <div class="location-inner">
+    <div class="map-placeholder">
+      <div class="map-pin">
+        <span class="map-pin-icon">📍</span>
+        <div class="map-pin-text">Smile Design Dental Clinic<br>Dahisar West, Mumbai</div>
+      </div>
+    </div>
+    <div class="location-info">
+      <div class="loc-info-card">
+        <div class="lic-label">📍 Full Address</div>
+        <div class="lic-value">Shop no. 5, Pokar Kunj, LT Rd,<br>Opp. Dahisar Station, Mhatre Wadi,<br>Dahisar West, Mumbai, Maharashtra 400068</div>
+      </div>
+      <div class="loc-info-card">
+        <div class="lic-label">🚉 Nearest Landmark</div>
+        <div class="lic-value">Opposite Dahisar Railway Station</div>
+      </div>
+      <div class="loc-info-card">
+        <div class="lic-label">🕐 Open Today</div>
+        <div class="lic-value">Mon–Sat: Two sessions daily · Sunday Closed</div>
+      </div>
+      <div class="loc-buttons">
+        <a href="https://maps.google.com/?q=Smile+Design+Dental+Clinic+Dahisar+West+Mumbai" target="_blank" class="btn-primary" style="font-size:0.82rem;padding:13px 28px;">🗺️ Get Directions</a>
+        <a href="#cta" class="btn-outline" style="font-size:0.82rem;padding:13px 28px;">📅 Book Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="cta">
+  <div class="section-label">Take the First Step</div>
+  <h2 class="section-title">Book Your Dental Consultation <em>Today</em></h2>
+  <div class="divider"></div>
+  <p class="section-desc">Experience expert dental care with a focus on comfort and long-term results. Schedule your appointment today and take the first step toward a healthier smile.</p>
+  <div class="cta-buttons">
+    <button class="btn-white">📅 Book Now</button>
+    <button class="btn-ghost">📞 Call Clinic</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Smile Design Dental Clinic</strong> · Shop No. 5, Pokar Kunj, LT Rd, Opp. Dahisar Station, Dahisar West, Mumbai 400068<br>
+  <span style="margin-top:8px;display:block;">© 2025 Smile Design Dental Clinic. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
